@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+
+<html lang="kk">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Менің Профилім | AI Academy</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="profile-body">
+
+    <header class="main-nav">
+
+        <div class="nav-container">
+
+            <div class="logo">
+
+                <span class="logo-icon">🤖</span> AI Academy
+
+            </div>
+
+            <ul class="nav-links">
+
+                <li><a href="home.html">Басты бет</a></li>
+
+                <li><a href="courses.html">Курстар</a></li>
+
+                <li><a href="practice.html">Интерактивті код</a></li>
+
+                <li><a href="profile.html" class="active">Профиль</a></li>
+
+                <li><a href="index.html" class="nav-btn-login">Шығу</a></li>
+
+            </ul>
+
+        </div>
+
+    </header>
+
+
+
+    <div class="profile-wrapper">
+
+        <aside class="profile-card animate-in">
+
+            <div class="profile-header">
+
+                <div class="avatar-ring">
+
+                    <div class="avatar">👨‍💻</div>
+
+                </div>
+
+                <h2 id="userNameDisplay">Жүктелуде...</h2>
+
+                <span class="rank-badge">Junior AI Researcher</span>
+
+            </div>
+
+           
+
+            <div class="stats-grid">
+
+                <div class="stat-box">
+
+                    <span class="stat-num">3</span>
+
+                    <span class="stat-label">Курс</span>
+
+                </div>
+
+                <div class="stat-box">
+
+                    <span class="stat-num" id="totalPoints">0</span>
+
+                    <span class="stat-label">Ұпай</span>
+
+                </div>
+
+            </div>
+
+           
+
+            <button id="editBtn" class="btn-edit">Профильді өңдеу</button>
+
+           
+
+            <div id="editModal" class="modal">
+
+                <div class="modal-content">
+
+                    <h3>Профильді жаңарту</h3>
+
+                    <input type="text" id="newNameInput" placeholder="Жаңа есім">
+
+                    <div class="modal-buttons">
+
+                        <button id="saveBtn">Сақтау</button>
+
+                        <button id="closeBtn">Жабу</button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+
+        <main class="profile-main animate-in" style="animation-delay: 0.2s;">
+
+           
+
+            <section class="glass-section progress-container">
+
+                <h3>🚀 Оқу прогресі</h3>
+
+
+
+                <div class="progress-card">
+
+                    <div class="progress-header">
+
+                        <div class="course-name"><span>🧠 Neural Networks</span></div>
+
+                        <span class="percentage" id="nn-perc">0%</span>
+
+                    </div>
+
+                    <div class="progress-bar-wrapper">
+
+                        <div id="nn-bar-fill" class="progress-bar-fill purple-gradient" style="width: 0%;"></div>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="progress-card">
+
+                    <div class="progress-header">
+
+                        <div class="course-name"><span>📊 Data Science</span></div>
+
+                        <span class="percentage" id="ds-perc">0%</span>
+
+                    </div>
+
+                    <div class="progress-bar-wrapper">
+
+                        <div id="ds-bar-fill" class="progress-bar-fill blue-gradient" style="width: 0%;"></div>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="progress-card">
+
+                    <div class="progress-header">
+
+                        <div class="course-name"><span>💬 NLP Expert</span></div>
+
+                        <span class="percentage" id="nlp-perc">0%</span>
+
+                    </div>
+
+                    <div class="progress-bar-wrapper">
+
+                        <div id="nlp-bar-fill" class="progress-bar-fill pink-gradient" style="width: 0%;"></div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <section class="glass-section">
+
+                <h3>🏆 Менің сертификаттарым</h3>
+
+               <div id="cert-nn" class="cert-item locked">
+    <span class="cert-icon">🔒</span>
+    <p>Neural Networks</p>
+</div>
+
+    <div id="cert-ds" class="cert-item locked">
+        <span class="cert-icon">🔒</span>
+        <p>Data Science</p>
+    </div>
+
+    <div id="cert-nlp" class="cert-item locked">
+        <span class="cert-icon">🔒</span>
+        <p>NLP Expert</p>
+    </div>
+</div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+
+    <script>
+
+        document.addEventListener('DOMContentLoaded', function() {
+
+            const currentUser = localStorage.getItem('currentUserEmail');
+
+           
+
+            if (!currentUser) {
+
+                window.location.href = "index.html";
+
+                return;
+
+            }
+
+
+
+            // 1. Пайдаланушы атын шығару
+
+            const savedName = localStorage.getItem('userName') || "Студент";
+
+            document.getElementById('userNameDisplay').innerText = savedName;
+
+
+
+            // 2. Үш курстың прогресін жаңарту функциясы
+
+            function updateCourseUI(courseId, storageKey) {
+
+                const prog = localStorage.getItem(`${currentUser}_${storageKey}_progress`) || 0;
+
+                const bar = document.getElementById(`${courseId}-bar-fill`);
+
+                const text = document.getElementById(`${courseId}-perc`);
+
+                const cert = document.getElementById(`cert-${courseId}`);
+
+                const isPassed = localStorage.getItem(`${currentUser}_passed_${storageKey}`);
+
+
+
+                if (bar) bar.style.width = prog + "%";
+
+                if (text) text.innerText = prog + "%";
+
+
+
+                // Сертификатты тексеру
+
+                if (isPassed === 'true' && cert) {
+
+                    cert.classList.remove('locked');
+
+                    cert.innerHTML = `
+
+                        <span class="cert-icon">📜</span>
+
+                        <p>${storageKey.toUpperCase()} (Ашық ✅)</p>
+
+                        <a href="certificate.html?course=${storageKey}" class="btn-main" style="text-decoration:none; font-size:10px; padding:5px;">Көру</a>
+
+                    `;
+
+                }
+
+            }
+
+
+
+            // Прогрестерді іске қосу
+
+            updateCourseUI('nn', 'neural');
+
+            updateCourseUI('ds', 'ds');
+
+            updateCourseUI('nlp', 'nlp');
+
+
+
+            // 3. Профильді өңдеу логикасы
+
+            const modal = document.getElementById('editModal');
+
+            const editBtn = document.getElementById('editBtn');
+
+            const closeBtn = document.getElementById('closeBtn');
+
+            const saveBtn = document.getElementById('saveBtn');
+
+
+
+            editBtn.onclick = () => modal.style.display = "flex";
+
+            closeBtn.onclick = () => modal.style.display = "none";
+
+           
+
+            saveBtn.onclick = () => {
+
+                const newName = document.getElementById('newNameInput').value;
+
+                if(newName) {
+
+                    localStorage.setItem('userName', newName);
+
+                    document.getElementById('userNameDisplay').innerText = newName;
+
+                    modal.style.display = "none";
+
+                }
+
+            };
+
+    
+            window.onclick = (event) => {
+
+                if (event.target == modal) modal.style.display = "none";
+
+            };
+
+        });
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тіркелу | AI Academy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+    <div class="auth-wrapper">
+        <div class="auth-card shadow-lg">
+            <div class="auth-header">
+                <h2>🚀 Қош келдіңіз!</h2>
+                <p>AI әлеміне саяхатыңызды бастаңыз</p>
+            </div>
+            
+            <form id="signupForm" class="auth-form" onsubmit="return registerUser(event)">
+                <div class="input-field">
+                    <label>Толық аты-жөніңіз</label>
+                    <input type="text" id="userNameInput" placeholder="Асқар Аманжол" required>
+                </div>
+                
+                <div class="input-field">
+                    <label>Электронды пошта</label>
+                    <input type="email" id="signupEmail" placeholder="example@ai.kz" required>
+                </div>
+                
+                <div class="input-field">
+                    <label>Құпия сөз</label>
+                    <input type="password" id="signupPassword" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn-primary-auth">Тіркелу</button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Тіркелгенсіз бе? <a href="index.html">Кіру</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    function registerUser(event) {
+    event.preventDefault();
+
+    const name = document.getElementById('userNameInput').value;
+    const email = document.getElementById('signupEmail').value;
+    const password = document.getElementById('signupPassword').value;
+
+    if (email && password) {
+        // Ескі жалпы деректерді өшіреміз (жаңа тіркелу болғандықтан)
+        localStorage.setItem('userName', name);
+        localStorage.setItem('userEmail', email);
+        localStorage.setItem('userPassword', password);
+        
+        // Жаңа: Пайдаланушының өзіне тән прогресс базасын құрамыз (бос күйде)
+        localStorage.setItem(`${email}_passed_neural`, 'false');
+        localStorage.setItem(`${email}_neural_progress`, '0');
+
+        alert("Тіркелу сәтті өтті! Енді жүйеге кіріңіз.");
+        window.location.href = "index.html"; 
+    }
+}
+    </script>
+</body>
+</html>

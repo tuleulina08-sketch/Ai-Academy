@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <title>NLP - AI Academy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <h3>Менің курстарым</h3>
+            <ul>
+                <li><a href="dashboard.html">Нейрондық желілер</a></li>
+                <li><a href="data-science.html">Data Science негіздері</a></li>
+                <li><a href="nlp.html" class="active">Natural Language Processing</a></li>
+                <li><a href="profile.html">Профиль</a></li>
+                <li><a href="quiz.html">Тест тапсыру</a></li>
+            </ul>
+        </aside>
+
+        <main class="editor-section">
+            <div class="task-info" style="border-left: 5px solid #1cc88a; padding-left: 15px;">
+                <h2 style="color: #1cc88a;">💬 Тапсырма №3: Мәтінді өңдеу (NLP)</h2>
+                <p>NLTK кітапханасын қосу үшін <code>import nltk</code> деп жазып, 'Run' басыңыз.</p>
+            </div>
+            
+            <div class="code-editor">
+                <textarea id="pythonCode" placeholder="import nltk..."></textarea>
+                <div class="controls">
+                    <button id="runBtn" class="btn-run" style="background-color: #1cc88a;">Кодты іске қосу ▶</button>
+                </div>
+            </div>
+
+            <div class="terminal">
+                <h4>Терминал (Output):</h4>
+                <pre id="output">NLP моделі күтілуде...</pre>
+            </div>
+
+            <div id="nextStep" style="display: none; margin-top: 20px;">
+                <p style="color: #28a745; font-weight: bold;">🔥 Практика аяқталды! Енді біліміңізді сынап көріңіз.</p>
+                <a href="quiz.html" class="btn-run" style="text-decoration: none; display: inline-block; background-color: #e94560;">Қорытынды Тест тапсыру ➔</a>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.getElementById('runBtn').addEventListener('click', function() {
+            const code = document.getElementById('pythonCode').value.trim();
+            const output = document.getElementById('output');
+            const nextStep = document.getElementById('nextStep');
+            
+            if(code === 'import nltk') {
+                output.innerText = "> NLTK Toolkit loaded.\n> Tokenizer ready.\n> Статус: Барлық практикалық тапсырма бітті! 🏆";
+                output.style.color = "#0f0";
+                nextStep.style.display = "block";
+            } else {
+                output.innerText = "> Қате: Код дұрыс емес.\n> Көмек: import nltk";
+                output.style.color = "#ff4d4d";
+                nextStep.style.display = "none";
+            }
+        });
+    </script>
+</body>
+</html>

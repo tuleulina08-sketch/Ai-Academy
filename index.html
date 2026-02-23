@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кіру | AI Academy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+    <div class="auth-wrapper">
+        <div class="auth-card shadow-lg">
+            <div class="auth-header">
+                <h2>👋 Қайта қош келдіңіз!</h2>
+                <p>Жүйеге кіру үшін деректеріңізді енгізіңіз</p>
+            </div>
+            
+            <form id="loginForm" class="auth-form" onsubmit="return loginUser(event)">
+                <div class="input-field">
+                    <label>Электронды пошта</label>
+                    <input type="email" id="loginEmail" placeholder="example@ai.kz" required>
+                </div>
+                
+                <div class="input-field">
+                    <label>Құпия сөз</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn-primary-auth">Кіру</button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Тіркелмегенсіз бе? <a href="signup.html">Тіркелу</a></p>
+            </div>
+        </div>
+    </div>
+
+<script>
+    function loginUser(event) {
+        // Форма жіберілгенде беттің қайта жүктелуін тоқтатамыз
+        event.preventDefault();
+
+        // 1. HTML-ден деректерді алу (ID-лер HTML-дегімен бірдей)
+        const emailInput = document.getElementById('loginEmail').value;
+        const passwordInput = document.getElementById('loginPassword').value;
+
+        // 2. localStorage-дан сақталған деректерді алу
+        const savedEmail = localStorage.getItem('userEmail');
+        const savedPassword = localStorage.getItem('userPassword');
+
+        // Тексеру (Консольге шығарып көру)
+        console.log("Енгізілген пошта:", emailInput);
+        console.log("Жүйедегі пошта:", savedEmail);
+
+        // 3. Салыстыру
+if (!savedEmail) {
+    alert("Пайдаланушы табылмады. Алдымен тіркеліңіз!");
+    window.location.href = "signup.html";
+} else if (emailInput === savedEmail && passwordInput === savedPassword) {
+    alert("Жүйеге сәтті кірдіңіз!");
+    
+    // МІНЕ ОСЫ ЖЕРГЕ ТҮЗЕТУ ЕНГІЗЕМІЗ:
+    localStorage.setItem('isLoggedIn', 'true');
+    localStorage.setItem('currentUserEmail', emailInput); // Қазіргі қолданушының поштасын сақтаймыз
+    
+    window.location.href = "home.html"; 
+} else {
+    alert("Email немесе құпия сөз қате! Қайтадан тексеріңіз.");
+}
+return false;
+    }
+</script>
+</body>
+</html>

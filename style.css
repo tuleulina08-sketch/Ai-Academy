@@ -1,0 +1,1341 @@
+/* Жалпы стильдер */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background-color: #f4f7f6;
+    color: #333;
+}
+
+header {
+    background-color: #1a1a2e;
+    color: white;
+    padding: 1rem 5%;
+}
+
+/* Навигациялық мәзір стилі */
+.main-nav {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%); /* Ортаға келтіру */
+    width: 90%;
+    max-width: 1200px;
+    z-index: 1000;
+    background: rgba(22, 33, 62, 0.7); /* Мөлдір қою көк */
+    backdrop-filter: blur(15px); /* Шыны эффектісі */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50px; /* Доғал жиектер */
+    padding: 10px 30px;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: white;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin: 0;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #a2a2d0;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #e94560; /* Алқызыл түс */
+}
+
+/* Арнайы батырмалар стилі */
+.nav-btn-login {
+    padding: 8px 20px;
+    border: 1px solid #e94560;
+    border-radius: 20px;
+    color: white !important;
+}
+
+.nav-btn-signup {
+    padding: 8px 25px;
+    background-color: #e94560;
+    border-radius: 20px;
+    color: white !important;
+    box-shadow: 0 4px 15px rgba(233, 69, 96, 0.3);
+}
+
+.nav-btn-signup:hover {
+    background-color: #ff5e78;
+    transform: scale(1.05);
+}
+
+/* Мәзірдегі белсенді беттің стилі */
+.nav-links a.active {
+    color: #e94560 !important;
+    font-weight: bold;
+}
+
+/* Курстар бетінің фондық түсі */
+.courses-body {
+    background-color: #1a1a2e;
+    margin: 0;
+    padding-top: 100px; /* Навбар контентті жауып қалмауы үшін */
+}
+
+/* Курс карточкаларындағы батырмаларды біркелкі ету */
+.btn-study {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #e94560;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: 0.3s;
+    border: none;
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.btn-study:hover:not([disabled]) {
+    background-color: #ff5e78;
+    transform: translateY(-3px);
+}
+
+.course-card.locked .btn-study {
+    background-color: #444;
+    cursor: not-allowed;
+}
+
+/* Басты беттің арнайы стилі */
+.home-body {
+    background: radial-gradient(circle at top right, #1b2735 0%, #090a0f 100%);
+    overflow-x: hidden;
+}
+
+.hero-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 150px 10% 100px;
+    min-height: 80vh;
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 600px;
+}
+
+/* Градиентті мәтін */
+.gradient-text {
+    font-size: 3.5rem;
+    font-weight: 800;
+    background: linear-gradient(45deg, #ff5e78, #de6bcb, #4e73df);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: #a2a2d0;
+    margin-bottom: 40px;
+}
+
+/* Батырмалар анимациясымен */
+.btn-main {
+    padding: 15px 35px;
+    background: #e94560;
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    box-shadow: 0 10px 20px rgba(233, 69, 96, 0.4);
+    transition: 0.3s;
+}
+
+.btn-main:hover {
+    transform: scale(1.1);
+    background: #ff5e78;
+}
+
+/* "Толығырақ" батырмасының стилі */
+.btn-outline {
+    display: inline-block;
+    padding: 15px 35px;
+    margin-left: 15px; /* Батырмалар арасындағы қашықтық */
+    color: #ffffff; /* Мәтін түсі ақ */
+    text-decoration: none;
+    border: 2px solid #e94560; /* Жиегі негізгі түспен бірдей */
+    border-radius: 50px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn-outline:hover {
+    background-color: rgba(233, 69, 96, 0.1); /* Тышқанды апарғанда жеңіл түс */
+    color: #ff5e78;
+    border-color: #ff5e78;
+    transform: translateY(-3px); /* Сәл жоғары көтерілу */
+}
+
+/* Қалқып тұрған сурет анимациясы */
+.floating-img {
+    width: 100%;
+    max-width: 450px;
+    animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+/* Модульдер контейнері */
+.features-section {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 50px 10%;
+}
+
+/* Жаңартылған модуль дизайны */
+.feature-card {
+    background: rgba(255, 255, 255, 0.03); /* Мөлдір фон */
+    backdrop-filter: blur(10px); /* Шыны эффектісі */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    padding: 40px 20px;
+    width: 300px;
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.feature-card:hover {
+    transform: translateY(-15px); /* Жоғары көтерілу */
+    background: rgba(255, 255, 255, 0.07);
+    border-color: #e94560; /* Жиегі жанады */
+    box-shadow: 0 20px 40px rgba(233, 69, 96, 0.2);
+}
+
+.feature-card img, .feature-card .icon {
+    width: 60px;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 10px rgba(233, 69, 96, 0.5)); /* Иконканың жануы */
+}
+
+.feature-card h3 {
+    color: #ffffff;
+    font-size: 20px;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.feature-card p {
+    color: #a2a2d0; /* Мәтін түсі анықталды */
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+
+/* Курстар торы */
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 40px 5%;
+}
+
+.course-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Dashboard стильдері */
+.dashboard-container {
+    display: flex;
+    height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: #1a1a2e;
+    color: white;
+    padding: 20px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar a {
+    color: #a2a2d0;
+    text-decoration: none;
+    display: block;
+    padding: 10px 0;
+}
+
+.sidebar a.active {
+    color: white;
+    font-weight: bold;
+}
+
+.editor-section {
+    flex: 1;
+    padding: 20px;
+    background-color: #f0f2f5;
+}
+
+.code-editor textarea {
+    width: 100%;
+    height: 300px;
+    background-color: #1e1e1e;
+    color: #dcdcdc;
+    font-family: 'Courier New', monospace;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.terminal {
+    margin-top: 20px;
+    background-color: #000;
+    color: #0f0;
+    padding: 15px;
+    border-radius: 5px;
+    min-height: 100px;
+}
+
+.btn-run {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    margin-top: 10px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+
+.courses-section {
+    padding: 50px 10%;
+    background-color: #1a1a2e;
+    min-height: 100vh;
+    color: white;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2rem;
+}
+
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Реактивті тор */
+    gap: 25px;
+}
+
+.course-card {
+    background: #16213e;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: 0.3s;
+    position: relative;
+}
+
+.course-card:hover {
+    transform: translateY(-10px);
+    border-color: #e94560;
+}
+
+.course-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    background: #e94560;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.course-card h3 { margin-bottom: 10px; }
+.course-card p { color: #a2a2d0; font-size: 14px; margin-bottom: 20px; }
+
+.btn-study {
+    display: block;
+    text-align: center;
+    padding: 10px;
+    background: #e94560;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* Жабық курстардың стилі */
+.course-card.locked {
+    filter: grayscale(0.8) blur(0.5px); /* Түсін азайту және сәл бұлдырату */
+    opacity: 0.7;
+    cursor: not-allowed;
+    position: relative;
+    border: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+.course-card.locked:hover {
+    transform: none; /* Жабық курс қозғалмауы керек */
+    box-shadow: none;
+}
+
+.course-card.locked .btn-study {
+    background: #333 !important;
+    border-color: #444;
+    color: #888;
+    cursor: not-allowed;
+}
+
+/* Құлып белгісінің анимациясы (ерікті) */
+.course-card.locked::before {
+    content: "🔒";
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 1.5rem;
+    opacity: 0.5;
+}
+
+
+/* Екі бетке де ортақ авторизация стильдері */
+.auth-body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at center, #1a1a2e 0%, #0f0f1b 100%);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.auth-wrapper {
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+}
+
+.auth-card {
+    background: rgba(22, 33, 62, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 40px;
+    color: white;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    text-align: center;
+}
+
+.input-field {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.input-field label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #e94560; /* Сіздің негізгі акцент түсіңіз */
+}
+
+.input-field input {
+    width: 100%;
+    padding: 12px 15px;
+    background: rgba(15, 52, 96, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    color: white;
+    outline: none;
+}
+
+.btn-primary-auth {
+    width: 100%;
+    padding: 14px;
+    background-color: #e94560;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.btn-primary-auth:hover {
+    background-color: #ff5e78;
+    transform: translateY(-2px);
+}
+
+/* Профиль бетінің фоны */
+.profile-body {
+    background: #0f0f1b;
+    color: white;
+    margin: 0;
+    padding-top: 120px;
+}
+
+.profile-wrapper {
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 30px;
+    padding: 20px;
+}
+
+/* Пайдаланушы картасы (Glassmorphism) */
+.profile-card {
+    flex: 1;
+    background: rgba(22, 33, 62, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 25px;
+    padding: 40px 20px;
+    text-align: center;
+    height: fit-content;
+}
+
+.avatar-ring {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 20px;
+    border: 3px solid #e94560;
+    border-radius: 50%;
+    padding: 5px;
+}
+
+.avatar {
+    font-size: 50px;
+    background: #1a1a2e;
+    border-radius: 50%;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rank-badge {
+    background: rgba(233, 69, 96, 0.2);
+    color: #e94560;
+    padding: 5px 15px;
+    border-radius: 15px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.stat-box {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 15px;
+}
+
+.stat-num { font-size: 24px; font-weight: bold; display: block; }
+.stat-label { color: #a2a2d0; font-size: 12px; }
+
+/* Оң жақ бөлім */
+/* Прогресс контейнері */
+.progress-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Әр курстың жеке карточкасы */
+.progress-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 20px;
+    transition: 0.3s;
+}
+
+.progress-card:hover {
+    background: rgba(255, 255, 255, 0.06);
+    transform: translateX(5px);
+}
+
+/* Тақырып бөлімі */
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.course-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.percentage {
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    color: #e94560;
+}
+
+/* Прогресс жолағының негізі */
+.progress-bar-wrapper {
+    height: 12px;
+    background: #0f0f1b;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Толтыру және градиенттер */
+.progress-bar-fill {
+    height: 100%;
+    border-radius: 20px;
+    position: relative;
+    transition: width 1s ease-in-out;
+}
+
+.green-gradient {
+    background: linear-gradient(90deg, #1cc88a, #4e73df);
+}
+
+.purple-gradient {
+    background: linear-gradient(90deg, #e94560, #de6bcb);
+}
+
+/* Жарық беру эффектісі (Glow) */
+.glow {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 20px;
+    height: 100%;
+    background: white;
+    filter: blur(5px);
+    opacity: 0.3;
+    animation: scan 2s infinite linear;
+}
+
+/* 1. Neural Networks үшін (Қызғылт/Күлгін) */
+#nn-bar-fill {
+    background: linear-gradient(90deg, #e94560, #de6bcb);
+}
+
+/* 2. Data Science үшін (Көк/Ашық көк) */
+#ds-bar-fill {
+    background: linear-gradient(90deg, #4facfe, #00f2fe);
+}
+
+/* 3. NLP Expert үшін (Жасыл/Көкшіл) */
+#nlp-bar-fill {
+    background: linear-gradient(90deg, #1cc88a, #4e73df);
+}
+
+/* Барлық толтырғыштарға ортақ қасиет */
+.progress-bar-fill {
+    height: 100%;
+    border-radius: 20px;
+    position: relative;
+    transition: width 1s cubic-bezier(0.4, 0, 0.2, 1); /* Анимацияны жұмсақ етеді */
+}
+
+@keyframes scan {
+    0% { transform: translateX(-100px); }
+    100% { transform: translateX(500px); }
+}
+
+/* Модальді терезе стилі */
+.modal {
+    display: none; /* Басында жасырулы тұрады */
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    z-index: 1001;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: #1a1a2e;
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid #e94560;
+    text-align: center;
+    width: 300px;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 10px;
+    margin: 20px 0;
+    background: #16213e;
+    border: 1px solid #333;
+    color: white;
+    border-radius: 8px;
+}
+
+/* Профильді өңдеу батырмасының жаңа стилі */
+.btn-edit {
+    background-color: #f05475; /* Тіркелу батырмасының түсіне ұқсас */
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(240, 84, 117, 0.3);
+    margin-top: 20px;
+    display: inline-block;
+}
+
+.btn-edit:hover {
+    background-color: #ff6b8a;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(240, 84, 117, 0.4);
+}
+
+.btn-edit:active {
+    transform: translateY(0);
+}
+
+#saveBtn { background: #e94560; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
+#closeBtn { background: #555; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; margin-left: 10px; }
+
+.certificates-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+
+    gap: 15px;
+
+    margin-top: 20px;
+
+}
+
+
+
+.cert-item {
+
+    background: rgba(255, 255, 255, 0.05);
+
+    padding: 20px;
+
+    border-radius: 15px;
+
+    text-align: center;
+
+    text-decoration: none;
+
+    color: white;
+
+    transition: 0.3s;
+
+    border: 1px solid transparent;
+
+}
+
+
+
+.cert-item:hover:not(.locked) {
+
+    border-color: #e94560;
+
+    transform: translateY(-5px);
+
+}
+
+
+
+.cert-item.locked { opacity: 0.5; cursor: not-allowed; }
+
+.cert-icon { font-size: 30px; display: block; margin-bottom: 10px; }
+
+
+
+/* Анимация */
+
+.animate-in {
+
+    animation: fadeInUp 0.8s ease backwards;
+
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.cert-card {
+    display: inline-block;
+    padding: 15px 25px;
+    background: #f8f9fa;
+    border: 1px dashed #ccc;
+    border-radius: 10px;
+    margin-right: 15px;
+}
+
+.quiz-body { background: #0f0f1b; color: white; padding-top: 100px; }
+.quiz-wrapper { max-width: 800px; margin: 0 auto; padding: 20px; }
+
+.quiz-info { display: flex; justify-content: space-between; margin-bottom: 20px; font-weight: bold; }
+
+.quiz-card { padding: 40px; position: relative; overflow: hidden; }
+
+.progress-line { width: 100%; height: 6px; background: rgba(255,255,255,0.1); border-radius: 10px; margin-bottom: 30px; }
+.progress-line .fill { height: 100%; transition: 0.3s; }
+
+.options-grid { display: grid; grid-template-columns: 1fr; gap: 15px; margin: 30px 0; }
+
+.option-btn { 
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    padding: 15px 25px; border-radius: 12px; color: white; text-align: left;
+    cursor: pointer; transition: 0.2s; font-size: 16px;
+}
+
+.option-btn:hover { background: rgba(233, 69, 96, 0.1); border-color: #e94560; }
+.option-btn.selected { background: #e94560; border-color: #e94560; box-shadow: 0 0 15px rgba(233, 69, 96, 0.5); }
+
+.result-card { text-align: center; padding: 50px; }
+.result-icon { font-size: 60px; margin-bottom: 20px; }
+.cert-status { margin: 20px 0; font-weight: bold; color: #1cc88a; }
+
+/* Белсенді сілтеменің фонын ерекшелеу */
+.sidebar a.active {
+    background-color: rgba(255, 255, 255, 0.1); /* Жеңіл фон */
+    padding-left: 10px; /* Аздап оңға жылжыту */
+    border-left: 4px solid #e94560; /* Шетіне қызыл сызық қосу */
+    color: white;
+    border-radius: 4px;
+}
+
+/* Курс атауларына ховер эффект (тышқанды апарғанда) */
+.sidebar a:hover {
+    color: white;
+    background-color: rgba(255, 255, 255, 0.05);
+    padding-left: 10px;
+    transition: 0.3s;
+}
+
+.terminal.success {
+    border: 2px solid #28a745;
+    box-shadow: 0 0 10px rgba(40, 167, 69, 0.2);
+}
+
+/* Авторизация бетінің толық фоны */
+.auth-body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at center, #1a1a2e 0%, #0f0f1b 100%);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Ортаға келтіруге арналған орауыш */
+.auth-wrapper {
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+}
+
+/* Шыны эффектісі бар карта (Glassmorphism) */
+.auth-card {
+    background: rgba(22, 33, 62, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 40px;
+    color: white;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.auth-header h2 {
+    margin: 0 0 10px;
+    color: #fff;
+    font-size: 24px;
+}
+
+.auth-header p {
+    color: #a2a2d0;
+    margin-bottom: 30px;
+}
+
+/* Енгізу өрістері */
+.input-field {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.input-field label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #e94560; /* Сіздің акцент түсіңіз */
+}
+
+.input-field input {
+    width: 100%;
+    padding: 12px 15px;
+    background: rgba(15, 52, 96, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    color: white;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-field input:focus {
+    border-color: #e94560;
+    background: rgba(15, 52, 96, 0.8);
+}
+
+/* Тіркелу батырмасы */
+.btn-primary-auth {
+    width: 100%;
+    padding: 14px;
+    background-color: #e94560;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+    margin-top: 10px;
+}
+
+.btn-primary-auth:hover {
+    background-color: #ff5e78;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(233, 69, 96, 0.4);
+}
+
+.auth-footer {
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+.auth-footer a {
+    color: #e94560;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Сертификат бетінің фоны */
+.cert-body {
+    background-color: #1a1a2e;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* Сертификаттың негізгі қорабы */
+.cert-container {
+    width: 800px;
+    height: 600px;
+    background-color: #fff;
+    position: relative;
+    padding: 40px;
+    color: #1a1a2e;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+/* Жақтаулар */
+.cert-border-outer {
+    position: absolute;
+    top: 10px; left: 10px; right: 10px; bottom: 10px;
+    border: 10px solid #e94560;
+}
+
+.cert-border-inner {
+    position: absolute;
+    top: 30px; left: 30px; right: 30px; bottom: 30px;
+    border: 2px solid #1a1a2e;
+}
+
+.cert-content { z-index: 2; width: 100%; }
+
+.cert-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 50px;
+    letter-spacing: 5px;
+    margin: 10px 0;
+    color: #1a1a2e;
+}
+
+.cert-logo { font-weight: bold; color: #e94560; letter-spacing: 2px; }
+
+.student-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    color: #e94560;
+    border-bottom: 2px solid #ddd;
+    display: inline-block;
+    padding: 0 30px;
+    margin: 20px 0;
+}
+
+.cert-footer {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    margin-top: 50px;
+}
+
+.line { width: 150px; height: 1px; background: #333; margin-bottom: 5px; }
+
+/* Мөр (Seal) */
+.cert-seal {
+    width: 80px;
+    height: 80px;
+    background: #e94560;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-weight: bold;
+    border: 4px double white;
+}
+
+/* Батырмалар аймағы */
+.cert-actions { margin-top: 30px; display: flex; gap: 15px; }
+
+.btn-print {
+    padding: 12px 25px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-back {
+    padding: 12px 25px;
+    background: #4e73df;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+/* Принтерге жібергенде батырмаларды жасыру */
+@media print {
+    .cert-actions, .cert-body { background: none; }
+    .cert-body { padding: 0; }
+    .cert-actions { display: none; }
+    .cert-container { box-shadow: none; border: none; }
+}
+
+/* Жалпы фон мен контейнер */
+.lesson-body { 
+    background: #0f0f1b; 
+    color: #d1d1e9; 
+    font-family: 'Inter', sans-serif;
+    padding-top: 80px; 
+    height: 100vh; 
+    overflow: hidden; 
+}
+
+.lesson-wrapper {
+    display: flex;
+    max-width: 1400px;
+    margin: 20px auto;
+    gap: 25px;
+    height: calc(100vh - 120px);
+    padding: 0 20px;
+}
+
+/* Сол жақ панель (Sidebar) */
+.lesson-sidebar {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.lesson-sidebar h3 {
+    color: #fff;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(233, 69, 96, 0.3);
+    padding-bottom: 10px;
+}
+
+.lesson-list { list-style: none; padding: 0; }
+.lesson-list li {
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.95rem;
+}
+
+.lesson-list li span {
+    background: rgba(233, 69, 96, 0.1);
+    width: 28px; height: 28px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 8px; font-size: 11px; color: #e94560;
+    font-weight: bold;
+}
+
+.lesson-list li:hover {
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.lesson-list li.active {
+    background: rgba(233, 69, 96, 0.15);
+    border: 1px solid rgba(233, 69, 96, 0.4);
+    color: #fff;
+}
+
+/* Оң жақ контент (Мәтіндік аймақ) */
+.lesson-content { 
+    flex: 3; 
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 45px; 
+    overflow-y: auto; 
+    display: flex; 
+    flex-direction: column;
+}
+
+/* Мәтін стилистикасы */
+.lesson-reading-area {
+    line-height: 1.8;
+    font-size: 1.1rem;
+    color: #b8b8d0;
+}
+
+.lesson-reading-area h2 { color: #fff; font-size: 2rem; margin-bottom: 10px; }
+.lesson-reading-area h3 { color: #fff; margin-top: 30px; margin-bottom: 15px; }
+
+/* Ақпараттық блок (Ескертулер үшін) */
+.info-box {
+    background: rgba(78, 115, 223, 0.1);
+    border-left: 4px solid #4e73df;
+    padding: 20px;
+    margin: 25px 0;
+    border-radius: 0 12px 12px 0;
+    color: #cfd8f3;
+}
+
+/* Код блоктары */
+pre {
+    background: #05050a;
+    padding: 20px;
+    border-radius: 12px;
+    overflow-x: auto;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    margin: 25px 0;
+}
+
+code {
+    font-family: 'Fira Code', 'Courier New', monospace;
+    color: #e94560;
+}
+
+/* Навигация батырмалары */
+.content-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 50px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.btn-main, .btn-outline {
+    padding: 12px 25px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-main {
+    background: #e94560;
+    color: white;
+    border: none;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+}
+
+.btn-main:hover { background: #ff5e78; transform: translateY(-2px); }
+.btn-outline:hover { background: rgba(255, 255, 255, 0.05); }
+
+/* Тест батырмасы (Sidebar-да) */
+.btn-quiz {
+    display: block;
+    text-align: center;
+    background: linear-gradient(45deg, #e94560, #de6bcb);
+    color: white;
+    padding: 15px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 20px;
+    box-shadow: 0 4px 15px rgba(233, 69, 96, 0.3);
+}
+
+/* Редакторға арналған негізгі контейнер */
+.practice-main {
+    padding-top: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.editor-wrapper {
+    width: 90%;
+    max-width: 1000px;
+    margin-top: 30px;
+    padding: 20px !important;
+}
+
+.editor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    color: #e94560;
+    font-weight: bold;
+}
+
+/* Код жазатын аймақ */
+#code-input {
+    width: 100%;
+    height: 350px;
+    background: #0a0a16;
+    color: #00ffcc; /* Код түсі */
+    font-family: 'Courier New', monospace;
+    font-size: 16px;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    resize: none;
+    outline: none;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+}
+
+/* Терминал (Консоль) стилі */
+.terminal-box {
+    margin-top: 20px;
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #333;
+}
+
+.terminal-header {
+    background: #1a1a2e;
+    padding: 5px 15px;
+    font-size: 12px;
+    color: #a2a2d0;
+    border-bottom: 1px solid #333;
+}
+
+#console-output {
+    padding: 15px;
+    font-family: 'Courier New', monospace;
+    color: #0f0; /* Жасыл терминал түсі */
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Таңдалған тілдің картасы (Сенің стилің) */
+.feature-card.active-lang {
+    border-color: #e94560;
+    background: rgba(233, 69, 96, 0.1);
+    transform: translateY(-10px);
+}
+
+.btn-run {
+    background: #e94560;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-run:hover {
+    background: #ff5e78;
+    box-shadow: 0 0 15px rgba(233, 69, 96, 0.5);
+}
